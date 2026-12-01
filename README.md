@@ -13,7 +13,7 @@ Copy `.env.example` to `.env.local` and set `VITE_SITE_URL` and `VITE_WEB3FORMS_
 
 ## Languages
 
-Use the language button in the site navigation to switch between English and Hindi. The selection is saved in this browser for the next visit.
+On the first visit, choose English or Hindi before entering the site. Your choice is saved in this browser for future visits; use the language button in the site navigation to switch later.
 
 ## Deploy a free preview on Cloudflare Pages
 

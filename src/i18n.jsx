@@ -282,9 +282,10 @@ export const LanguageContext = createContext({
 })
 
 export function LanguageProvider({ children }) {
-  const [language, setLanguageState] = useState(() => (
-    window.localStorage.getItem('mpba-language') === 'hi' ? 'hi' : 'en'
-  ))
+  const [language, setLanguageState] = useState(() => {
+    const savedLanguage = window.localStorage.getItem('mpba-language')
+    return savedLanguage === 'hi' || savedLanguage === 'en' ? savedLanguage : null
+  })
   const setLanguage = useCallback((nextLanguage) => {
     if (nextLanguage !== 'en' && nextLanguage !== 'hi') {
       throw new Error(`Unsupported language: ${nextLanguage}`)
@@ -294,7 +295,7 @@ export function LanguageProvider({ children }) {
   }, [])
 
   useEffect(() => {
-    document.documentElement.lang = language
+    document.documentElement.lang = language || 'en'
   }, [language])
 
   const context = useMemo(() => ({

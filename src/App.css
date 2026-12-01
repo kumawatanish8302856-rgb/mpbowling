@@ -21,6 +21,15 @@
 .main-nav .language-toggle { padding: 8px 10px; color: var(--green); border: 1px solid #c9d1ca; border-radius: 3px; background: transparent; font: inherit; font-size: 10px; font-weight: 700; cursor: pointer; }
 .main-nav .language-toggle:hover { color: white; border-color: var(--green); background: var(--green); }
 .nav-cta span { padding-left: 7px; }
+.language-screen { min-height: 100vh; min-height: 100svh; padding: 24px; display: grid; place-items: center; color: white; background: #172e28; }
+.language-card { width: min(100%, 520px); padding: clamp(30px, 7vw, 58px); color: var(--ink); background: var(--paper); border-top: 4px solid var(--orange); box-shadow: 0 22px 65px rgba(0,0,0,.2); }
+.language-brand { color: var(--green); font: 800 13px var(--heading); letter-spacing: .16em; }
+.language-card h1 { margin: 28px 0 18px; font: 700 clamp(29px, 6vw, 40px)/1.25 var(--heading); letter-spacing: -.04em; }
+.language-card h1 span { color: var(--green); }
+.language-card p { margin: 10px 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.language-options { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.language-options button { min-height: 50px; padding: 12px; color: white; border: 1px solid var(--green); border-radius: 3px; background: var(--green); font-weight: 700; cursor: pointer; }
+.language-options button:hover { color: var(--green); background: transparent; }
 .menu-toggle { display: none; }
 .hero { position: relative; min-height: 590px; display: flex; align-items: center; color: white; background: #343c34; }
 .hero-photo,.hero-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -385,6 +394,9 @@
   .main-nav .nav-cta { margin-top: 6px; padding: 12px 14px; }
 }
 @media (max-width: 680px) {
+  .language-screen { padding: 18px; }
+  .language-card { padding: 30px 24px; }
+  .language-options { grid-template-columns: 1fr; }
   .main-nav { top: 70px; padding: 12px 20px 20px; align-items: stretch; gap: 0; }
   .main-nav.is-open { flex-direction: column; align-items: stretch; }
   .main-nav > a { padding: 13px 4px; border-bottom: 1px solid var(--line); font-size: 12px; }

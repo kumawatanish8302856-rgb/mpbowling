@@ -413,26 +413,54 @@ function Layout() {
     return <><a className="skip-link" href="#main">{t("Skip to main content")}</a><ScrollToTop /><SEO /><script id="structured-data-jsonld" type="application/ld+json">{JSON.stringify(getStructuredData(window.location.pathname))}</script><Header /><main id="main"><Outlet /></main><Footer /></>
 }
 
+function LanguageChooser() {
+  const { setLanguage } = useLanguage()
+
+  return (
+    <main className="language-screen">
+      <section className="language-card" aria-labelledby="language-title">
+        <span className="language-brand">MPBA</span>
+        <h1 id="language-title">Choose your language<br /><span lang="hi">अपनी भाषा चुनें</span></h1>
+        <p>Select a language to continue to the Madhya Pradesh Bowling Association website.</p>
+        <p lang="hi">मध्य प्रदेश बॉलिंग एसोसिएशन की वेबसाइट देखने के लिए भाषा चुनें।</p>
+        <div className="language-options">
+          <button type="button" onClick={() => setLanguage('en')}>Continue in English</button>
+          <button type="button" lang="hi" onClick={() => setLanguage('hi')}>हिंदी में आगे बढ़ें</button>
+        </div>
+      </section>
+    </main>
+  )
+}
+
+function SiteContent() {
+  const { language } = useLanguage()
+  if (!language) return <LanguageChooser />
+
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<HomePage />} />
+          <Route path="about" element={<AboutPage />} />
+          <Route path="registration" element={<RegistrationPage />} />
+          <Route path="events" element={<EventsPage />} />
+          <Route path="notices" element={<NoticesPage />} />
+          <Route path="committee" element={<CommitteePage />} />
+          <Route path="gallery" element={<GalleryPage />} />
+          <Route path="news" element={<NewsPage />} />
+          <Route path="faq" element={<FAQPage />} />
+          <Route path="contact" element={<ContactPage />} />
+          <Route path="*" element={<PageHero eyebrow="PAGE NOT FOUND" title="We couldn’t find" highlight="that page." intro="Use the menu to find MPBA registration, events and official notices." />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  )
+}
+
 function App() {
   return (
     <LanguageProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route element={<Layout />}>
-            <Route index element={<HomePage />} />
-            <Route path="about" element={<AboutPage />} />
-            <Route path="registration" element={<RegistrationPage />} />
-            <Route path="events" element={<EventsPage />} />
-            <Route path="notices" element={<NoticesPage />} />
-            <Route path="committee" element={<CommitteePage />} />
-            <Route path="gallery" element={<GalleryPage />} />
-            <Route path="news" element={<NewsPage />} />
-            <Route path="faq" element={<FAQPage />} />
-            <Route path="contact" element={<ContactPage />} />
-            <Route path="*" element={<PageHero eyebrow="PAGE NOT FOUND" title="We couldn’t find" highlight="that page." intro="Use the menu to find MPBA registration, events and official notices." />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+      <SiteContent />
     </LanguageProvider>
   )
 }

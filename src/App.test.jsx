@@ -29,7 +29,9 @@ describe('Hindi language selection', () => {
     window.history.replaceState({}, '', '/')
     const { unmount } = render(<App />)
 
-    await user.click(screen.getByRole('button', { name: 'Switch language to Hindi' }))
+    expect(screen.getByRole('heading', { name: /Choose your language/ })).toBeInTheDocument()
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'हिंदी में आगे बढ़ें' }))
 
     expect(screen.getByRole('navigation', { name: 'मुख्य नेविगेशन' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'परिचय' })).toBeInTheDocument()
@@ -220,17 +222,21 @@ describe('application routes', () => {
   ]
 
   it.each(routes)('renders %s with one page heading', (path, headingText) => {
+    window.localStorage.setItem('mpba-language', 'en')
     window.history.replaceState({}, '', path)
     render(<App />)
     const headings = screen.getAllByRole('heading', { level: 1 })
 
     expect(headings).toHaveLength(1)
     expect(headings[0]).toHaveTextContent(headingText)
+    window.localStorage.removeItem('mpba-language')
   })
 
   it('renders the not-found page for an unknown URL', () => {
+    window.localStorage.setItem('mpba-language', 'en')
     window.history.replaceState({}, '', '/not-a-page')
     render(<App />)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('We couldn’t find')
+    window.localStorage.removeItem('mpba-language')
   })
 })
