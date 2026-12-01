@@ -22,6 +22,31 @@ describe('Header navigation', () => {
   })
 })
 
+describe('Hindi language selection', () => {
+  it('switches the page to Hindi and persists the selection', async () => {
+    const user = userEvent.setup()
+    window.localStorage.removeItem('mpba-language')
+    window.history.replaceState({}, '', '/')
+    const { unmount } = render(<App />)
+
+    await user.click(screen.getByRole('button', { name: 'Switch language to Hindi' }))
+
+    expect(screen.getByRole('navigation', { name: 'मुख्य नेविगेशन' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'परिचय' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /अपनी दिशा चुनें/ })).toBeInTheDocument()
+    expect(document.documentElement).toHaveAttribute('lang', 'hi')
+    expect(window.localStorage.getItem('mpba-language')).toBe('hi')
+
+    unmount()
+    render(<App />)
+    expect(screen.getByRole('navigation', { name: 'मुख्य नेविगेशन' })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'भाषा अंग्रेज़ी में बदलें' }))
+    expect(screen.getByRole('navigation', { name: 'Main navigation' })).toBeInTheDocument()
+    expect(document.documentElement).toHaveAttribute('lang', 'en')
+    window.localStorage.removeItem('mpba-language')
+  })
+})
+
 describe('trial and notice cards', () => {
   it('renders the trial date, venue, and fee', () => {
     render(<MemoryRouter><TrialCard trial={trials[0]} /></MemoryRouter>)

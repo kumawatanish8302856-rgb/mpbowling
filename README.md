@@ -11,6 +11,10 @@ npm run dev
 
 Copy `.env.example` to `.env.local` and set `VITE_SITE_URL` and `VITE_WEB3FORMS_KEY`. The Vite development server reads those values. The contact form uses Web3Forms; its access key is intended for browser use and is not a private server secret. Do not put private credentials in any `VITE_` variable.
 
+## Languages
+
+Use the language button in the site navigation to switch between English and Hindi. The selection is saved in this browser for the next visit.
+
 ## Deploy a free preview on Cloudflare Pages
 
 1. Push this project to a GitHub repository.

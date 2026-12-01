@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 
 const hindi = {
   'Madhya Pradesh Bowling Association · Affiliated to MP Olympic Association & BFI': 'मध्य प्रदेश बॉलिंग एसोसिएशन · मध्य प्रदेश ओलंपिक एसोसिएशन और बीएफआई से संबद्ध',
@@ -38,13 +38,21 @@ const hindi = {
   'One state.': 'एक राज्य।',
   'Many ways to play.': 'खेलने के कई अवसर।',
   'Madhya Pradesh Bowling Association supports the development of bowling and its players throughout the state. MPBA is affiliated with the Madhya Pradesh Olympic Association and the Bowling Federation of India.': 'मध्य प्रदेश बॉलिंग एसोसिएशन पूरे राज्य में बॉलिंग और खिलाड़ियों के विकास के लिए कार्य करता है। MPBA, मध्य प्रदेश ओलंपिक एसोसिएशन और बॉलिंग फेडरेशन ऑफ इंडिया से संबद्ध है।',
+  'Madhya Pradesh Bowling Association (MPBA) supports the development of bowling and its players throughout Madhya Pradesh. The association is affiliated with the Madhya Pradesh Olympic Association and the Bowling Federation of India.': 'मध्य प्रदेश बॉलिंग एसोसिएशन (MPBA) पूरे मध्य प्रदेश में बॉलिंग और खिलाड़ियों के विकास के लिए कार्य करता है। एसोसिएशन, मध्य प्रदेश ओलंपिक एसोसिएशन और बॉलिंग फेडरेशन ऑफ इंडिया से संबद्ध है।',
   'Discover the association': 'एसोसिएशन के बारे में जानें',
+  'Contact MPBA for archived circulars and results.': 'पुराने परिपत्र और परिणाम पाने के लिए MPBA से संपर्क करें।',
   'LATEST CIRCULAR': 'नवीनतम परिपत्र',
   'Read notice': 'सूचना पढ़ें',
   'WHO WE ARE': 'हम कौन हैं',
   'MPBA shares official circulars, selection-trial information and player guidance. Players can contact the association or their district body to confirm registration and current requirements.': 'MPBA आधिकारिक परिपत्र, चयन ट्रायल की जानकारी और खिलाड़ियों के लिए मार्गदर्शन साझा करता है। पंजीकरण और मौजूदा आवश्यकताओं की पुष्टि के लिए खिलाड़ी एसोसिएशन या अपने जिला संगठन से संपर्क कर सकते हैं।',
   'Contact the association': 'एसोसिएशन से संपर्क करें',
+  'Bowling for': 'मध्य प्रदेश के लिए बॉलिंग',
+  'Madhya Pradesh.': 'मध्य प्रदेश।',
+  'A state association connecting players, districts and the wider bowling community.': 'खिलाड़ियों, जिलों और बॉलिंग समुदाय को जोड़ने वाला राज्य स्तरीय एसोसिएशन।',
+  'Indian lawn bowls athletes at a Commonwealth Games 2022 contingent event': 'राष्ट्रमंडल खेल 2022 के दल के कार्यक्रम में भारतीय लॉन बॉल्स खिलाड़ी',
   'State association': 'राज्य स्तरीय एसोसिएशन',
+  'STATEWIDE': 'राज्यव्यापी',
+  'BOWLING': 'बॉलिंग',
   'Federation affiliation': 'फेडरेशन से संबद्धता',
   'Olympic affiliation': 'ओलंपिक एसोसिएशन से संबद्धता',
   'OUR AFFILIATIONS': 'हमारी संबद्धताएँ',
@@ -103,7 +111,6 @@ const hindi = {
   'BROWSE BY YEAR': 'वर्ष के अनुसार देखें',
   'Request a document': 'दस्तावेज़ माँगें',
   'No notices are listed for': 'के लिए कोई सूचना सूचीबद्ध नहीं है',
-  'Contact MPBA for archived circulars and results.': 'पुराने परिपत्र और परिणाम पाने के लिए MPBA से संपर्क करें।',
   'The downloadable file is an accessible text summary of the supplied circular image, not the signed original. Request the official circular from MPBA.': 'डाउनलोड फ़ाइल दिए गए परिपत्र की टेक्स्ट प्रति है, हस्ताक्षरित मूल दस्तावेज़ नहीं। आधिकारिक परिपत्र MPBA से माँगें।',
   'EVENTS & TRIALS': 'आयोजन और ट्रायल',
   'Competition': 'प्रतियोगिता',
@@ -195,6 +202,71 @@ const hindi = {
   'We couldn’t find': 'यह पेज',
   'that page.': 'नहीं मिला।',
   'Use the menu to find MPBA registration, events and official notices.': 'MPBA पंजीकरण, आयोजनों और आधिकारिक सूचनाओं के लिए मेन्यू देखें।',
+  'FAQ': 'अक्सर पूछे जाने वाले प्रश्न',
+  'FAQs': 'अक्सर पूछे जाने वाले प्रश्न',
+  'PLAYER INFORMATION': 'खिलाड़ी जानकारी',
+  'Questions about': 'लॉन बॉल्स के बारे में',
+  'lawn bowls.': 'सवाल।',
+  'Answers based on the supplied MPBA selection-trial notice. Confirm current requirements in official circulars.': 'उत्तर MPBA के उपलब्ध चयन-ट्रायल नोटिस पर आधारित हैं। मौजूदा आवश्यकताओं की पुष्टि आधिकारिक परिपत्रों से करें।',
+  'FREQUENTLY ASKED QUESTIONS': 'अक्सर पूछे जाने वाले प्रश्न',
+  'Trial guidance.': 'ट्रायल मार्गदर्शन।',
+  'Who was eligible for the 2026 state lawn ball selection trial?': '2026 राज्य लॉन बॉल चयन ट्रायल के लिए कौन पात्र था?',
+  'The supplied MPBA circular lists Under 18 and Under 25 players as eligible. The event information specifies boys and girls. Confirm age calculation and other entry requirements with MPBA.': 'MPBA के उपलब्ध परिपत्र के अनुसार अंडर-18 और अंडर-25 खिलाड़ी पात्र थे। आयोजन की जानकारी में लड़के और लड़कियाँ शामिल हैं। आयु की गणना और प्रवेश की अन्य शर्तों की पुष्टि MPBA से करें।',
+  'What uniform and equipment were required?': 'कौन-सी यूनिफॉर्म और उपकरण आवश्यक थे?',
+  'The circular required players to wear full uniform as mandated by Bowling Federation of India rules and regulations.': 'परिपत्र के अनुसार खिलाड़ियों को बॉलिंग फेडरेशन ऑफ इंडिया के नियमों के अनुरूप पूरी यूनिफॉर्म पहननी थी।',
+  'What was the registration fee for this selection trial?': 'इस चयन ट्रायल का पंजीकरण शुल्क कितना था?',
+  'The fee stated in the supplied 2026 selection-trial circular was Rs. 500, payable to Madhya Pradesh Bowling Association. This is specific to that trial, not a general registration fee.': '2026 के उपलब्ध चयन-ट्रायल परिपत्र में शुल्क ₹500 दिया गया था, जिसका भुगतान मध्य प्रदेश बॉलिंग एसोसिएशन को किया जाना था। यह केवल उस ट्रायल का शुल्क था, सामान्य पंजीकरण शुल्क नहीं।',
+  'When and where was the 2026 selection trial held?': '2026 का चयन ट्रायल कब और कहाँ हुआ था?',
+  'The supplied circular lists 4 October 2026 at Dewas, Madhya Pradesh. This event has passed; check current MPBA circulars for new dates.': 'उपलब्ध परिपत्र के अनुसार ट्रायल 4 अक्टूबर 2026 को देवास, मध्य प्रदेश में हुआ था। यह आयोजन बीत चुका है; नई तारीखों के लिए MPBA के मौजूदा परिपत्र देखें।',
+  'Which rules applied to the selection trial?': 'चयन ट्रायल में कौन-से नियम लागू थे?',
+  'The circular states that the selection trial was held according to the Bowling Federation of India rules in force at the time.': 'परिपत्र के अनुसार चयन ट्रायल उस समय लागू बॉलिंग फेडरेशन ऑफ इंडिया के नियमों के तहत आयोजित किया गया था।',
+  '© 2026 Madhya Pradesh Bowling Association': '© 2026 मध्य प्रदेश बॉलिंग एसोसिएशन',
+  'Skip to main content': 'मुख्य सामग्री पर जाएँ',
+  'Indian lawn bowls contingent ·': 'भारत की लॉन बॉल्स टीम ·',
+  'Photo: Prime Minister’s Office, Government of India (GODL-India)': 'फोटो: प्रधानमंत्री कार्यालय, भारत सरकार (GODL-India)',
+  'India’s lawn bowls contingent meeting the Prime Minister in New Delhi in 2022': '2022 में नई दिल्ली में प्रधानमंत्री से मिलती भारत की लॉन बॉल्स टीम',
+  "India's lawn bowls contingent meeting the Prime Minister in New Delhi in 2022": '2022 में नई दिल्ली में प्रधानमंत्री से मिलती भारत की लॉन बॉल्स टीम',
+  "India's lawn bowls contingent for the Commonwealth Games 2022": 'राष्ट्रमंडल खेल 2022 के लिए भारत की लॉन बॉल्स टीम',
+  'Association affiliation and contact': 'एसोसिएशन की संबद्धता और संपर्क',
+  'Eligibility': 'पात्रता',
+  'Uniform and rules': 'यूनिफॉर्म और नियम',
+  'Registration fee': 'पंजीकरण शुल्क',
+  'Under 18 and Under 25 boys and girls are eligible, as stated in the supplied selection-trial notice.': 'उपलब्ध चयन-ट्रायल सूचना के अनुसार अंडर-18 और अंडर-25 के लड़के और लड़कियाँ पात्र हैं।',
+  'Players must wear full uniform as required by Bowling Federation of India rules and regulations. The trial follows the BFI rules in force at the time.': 'खिलाड़ियों को बॉलिंग फेडरेशन ऑफ इंडिया के नियमों के अनुसार पूरी यूनिफॉर्म पहननी होगी। ट्रायल में उस समय लागू BFI नियमों का पालन होगा।',
+  'Rs. 500 for this selection trial, payable to Madhya Pradesh Bowling Association. This is not a general registration fee.': 'इस चयन ट्रायल का शुल्क ₹500 है, जिसका भुगतान मध्य प्रदेश बॉलिंग एसोसिएशन को किया जाना है। यह सामान्य पंजीकरण शुल्क नहीं है।',
+  'Leave this field empty': 'इस फ़ील्ड को खाली छोड़ें',
+  'Your enquiry is sent to the association using Web3Forms. Do not include sensitive personal information.': 'आपकी पूछताछ Web3Forms के ज़रिए एसोसिएशन को भेजी जाती है। संवेदनशील निजी जानकारी न दें।',
+  'Enter your name.': 'अपना नाम दर्ज करें।',
+  'Your name must be 100 characters or fewer.': 'आपका नाम 100 अक्षरों से अधिक नहीं होना चाहिए।',
+  'Enter a valid email address.': 'मान्य ईमेल पता दर्ज करें।',
+  'Select an enquiry type.': 'पूछताछ का प्रकार चुनें।',
+  'Enter a message.': 'अपना संदेश दर्ज करें।',
+  'Your message must be 3000 characters or fewer.': 'आपका संदेश 3000 अक्षरों से अधिक नहीं होना चाहिए।',
+  'Please wait a moment before submitting your enquiry.': 'पूछताछ भेजने से पहले कृपया एक क्षण प्रतीक्षा करें।',
+  'The online form is not configured yet. Please use the contact details above.': 'ऑनलाइन फ़ॉर्म अभी तैयार नहीं है। कृपया ऊपर दिए गए संपर्क विवरण का उपयोग करें।',
+  'We could not send your enquiry. Please try again or use the contact details above.': 'आपकी पूछताछ नहीं भेजी जा सकी। कृपया दोबारा प्रयास करें या ऊपर दिए गए संपर्क विवरण का उपयोग करें।',
+  'Read the selection trial notice': 'चयन ट्रायल सूचना पढ़ें',
+  '1st Under 18 & 6th Under 25 State Lawn Ball Selection Trial 2026': 'पहला अंडर-18 और छठा अंडर-25 राज्य लॉन बॉल चयन ट्रायल 2026',
+  'Dewas · 04 Oct 2026 · Registration fee: ₹500': 'देवास · 04 अक्टूबर 2026 · पंजीकरण शुल्क: ₹500',
+  'Under 18 and Under 25 boys and girls': 'अंडर-18 और अंडर-25 के लड़के और लड़कियाँ',
+  'Full uniform required under BFI rules': 'BFI नियमों के अनुसार पूरी यूनिफॉर्म अनिवार्य',
+  'Trial date': 'ट्रायल की तारीख',
+  'Venue': 'स्थान',
+  'Fee': 'शुल्क',
+  'Notice date': 'सूचना की तारीख',
+  'Trial date:': 'ट्रायल की तारीख:',
+  'Venue:': 'स्थान:',
+  'Eligibility:': 'पात्रता:',
+  'Fee: Rs.': 'शुल्क: ₹',
+  'Dewas, Madhya Pradesh': 'देवास, मध्य प्रदेश',
+  'Dewas': 'देवास',
+  'Equipment': 'उपकरण',
+  'Rules': 'नियम',
+  'Full uniform as required by Bowling Federation of India rules and regulations.': 'बॉलिंग फेडरेशन ऑफ इंडिया के नियमों के अनुसार पूरी यूनिफॉर्म।',
+  'The trial will follow the BFI rules in force on the event date.': 'ट्रायल आयोजन की तारीख पर लागू BFI नियमों के अनुसार होगा।',
+  'payable to Madhya Pradesh Bowling Association': 'मध्य प्रदेश बॉलिंग एसोसिएशन को देय',
+  'This is a text summary of the circular image supplied to the website team; it is not the signed original document.': 'यह वेबसाइट टीम को उपलब्ध कराई गई परिपत्र छवि का टेक्स्ट सार है, हस्ताक्षरित मूल दस्तावेज़ नहीं।',
+  'SEP': 'सितंबर',
   'Choose your language': 'अपनी भाषा चुनें',
   'Select a language to continue to the Madhya Pradesh Bowling Association website.': 'मध्य प्रदेश बॉलिंग एसोसिएशन की वेबसाइट देखने के लिए भाषा चुनें।',
   'Continue in English': 'अंग्रेज़ी में आगे बढ़ें',
@@ -203,13 +275,37 @@ const hindi = {
   'Switch language to English': 'भाषा अंग्रेज़ी में बदलें',
 }
 
-export const LanguageContext = createContext(null)
+export const LanguageContext = createContext({
+  language: 'en',
+  setLanguage: () => {},
+  t: (text) => text,
+})
+
+export function LanguageProvider({ children }) {
+  const [language, setLanguageState] = useState(() => (
+    window.localStorage.getItem('mpba-language') === 'hi' ? 'hi' : 'en'
+  ))
+  const setLanguage = useCallback((nextLanguage) => {
+    if (nextLanguage !== 'en' && nextLanguage !== 'hi') {
+      throw new Error(`Unsupported language: ${nextLanguage}`)
+    }
+    window.localStorage.setItem('mpba-language', nextLanguage)
+    setLanguageState(nextLanguage)
+  }, [])
+
+  useEffect(() => {
+    document.documentElement.lang = language
+  }, [language])
+
+  const context = useMemo(() => ({
+    language,
+    setLanguage,
+    t: (text) => language === 'hi' ? (hindi[text] || text) : text,
+  }), [language, setLanguage])
+
+  return <LanguageContext.Provider value={context}>{children}</LanguageContext.Provider>
+}
 
 export function useLanguage() {
-  const context = useContext(LanguageContext)
-  if (!context) throw new Error('useLanguage must be used within LanguageContext.')
-  return {
-    ...context,
-    t: (text) => context.language === 'hi' ? (hindi[text] || text) : text,
-  }
+  return useContext(LanguageContext)
 }
